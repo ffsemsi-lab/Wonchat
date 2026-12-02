@@ -1,4 +1,4 @@
-name: Build WonChat Android 12+ APK
+name: Build WonChat Android APK
 
 on:
   push:
@@ -12,7 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract wonchat.zip if present
+      - name: Extract zip if present
         run: |
           ZIP_FILE=$(ls *.zip 2>/dev/null | head -n 1)
           if [ -n "$ZIP_FILE" ]; then
@@ -31,7 +31,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android 15 SDK and Build Tools
+      - name: Set up Android SDK and Build Tools
         run: |
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           if [ ! -d "$SDK_DIR" ]; then
@@ -58,15 +58,15 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build WonChat APK (Android 12+ minSdk 31)
+      - name: Build WonChat APK
         run: gradle assembleDebug --no-daemon
 
       - name: Rename APK output
-        run: cp app/build/outputs/apk/debug/app-debug.apk WonChat-Android12+.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk WonChat.apk
 
       - name: Upload WonChat APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WonChat-Android12+-APK
-          path: WonChat-Android12+.apk
+          name: WonChat-APK
+          path: WonChat.apk
           retention-days: 30
